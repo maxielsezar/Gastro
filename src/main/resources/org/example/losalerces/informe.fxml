@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.losalerces.InformeController">
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <top>
+        <Label fx:id="lblTituloInforme"
+               style="-fx-font-size: 16px; -fx-font-weight: bold;"
+               BorderPane.alignment="CENTER"/>
+    </top>
+
+    <center>
+        <HBox spacing="15">
+
+            <!-- ===== IZQUIERDA: CAMPOS ===== -->
+            <ScrollPane fitToWidth="true" prefWidth="420">
+                <content>
+                    <VBox spacing="8">
+                        <padding>
+                            <Insets top="5" right="5" bottom="5" left="5"/>
+                        </padding>
+
+                        <Label text="Campos del Informe"
+                               style="-fx-font-weight: bold;"/>
+                        <CheckBox fx:id="chkTerapeutica"
+                                  text="Terapéutica"
+                                  style="-fx-font-size: 12px;" />
+
+                        <!-- GASTRO / COLONO -->
+                        <VBox fx:id="boxCampos" spacing="6"/>
+
+                    </VBox>
+                </content>
+            </ScrollPane>
+
+            <ScrollPane fitToWidth="true"
+                        prefWidth="350"
+                        prefHeight="420"
+                        maxHeight="420">
+                <content>
+                    <FlowPane fx:id="panelImagenes"
+                              hgap="10"
+                              vgap="10"
+                              prefWrapLength="300">
+                        <padding>
+                            <Insets top="5" right="5" bottom="5" left="5"/>
+                        </padding>
+                    </FlowPane>
+                </content>
+            </ScrollPane>
+
+
+        </HBox>
+    </center>
+
+    <!-- ===== BOTÓN ===== -->
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <padding>
+                <Insets top="10"/>
+            </padding>
+            <Button text="Generar Informe PDF"
+                    onAction="#generarInforme"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

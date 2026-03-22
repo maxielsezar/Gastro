@@ -1,0 +1,16 @@
+CREATE TABLE paciente (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    apellido TEXT NOT NULL,
+    edad INTEGER,
+    obra_social TEXT
+);
+CREATE TABLE estudios (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    paciente_id INTEGER NOT NULL,
+    tipo TEXT NOT NULL, -- COLONOSCOPIA / GASTRODUODENOSCOPIA
+    fecha TEXT,
+    terapeutica INTEGER,
+    carpeta TEXT,
+    FOREIGN KEY (paciente_id) REFERENCES paciente(id)
+);

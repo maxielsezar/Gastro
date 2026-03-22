@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.losalerces.InicioController">
+
+    <top>
+        <Label text="Instituto Médico Los Alerces"
+               style="-fx-font-size: 18px; -fx-font-weight: bold;"
+               BorderPane.alignment="CENTER"/>
+    </top>
+
+    <center>
+        <TableView fx:id="tablaPacientes">
+            <columns>
+                <TableColumn text="Apellido" fx:id="colApellido"/>
+                <TableColumn text="Nombre" fx:id="colNombre"/>
+                <TableColumn text="Edad" fx:id="colEdad"/>
+                <TableColumn text="Obra Social" fx:id="colObra"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="20"  alignment="CENTER"
+        >
+            <padding>
+                <Insets top="20" right="10" bottom="20" left="10"/>
+            </padding>
+            <Button text="Nuevo Paciente" onAction="#nuevoPaciente"/>
+            <Button text="Editar" onAction="#editarPaciente"/>
+            <Button text="Eliminar" onAction="#eliminarPaciente"/>
+            <Button text="Nuevo Estudio" onAction="#nuevoEstudio"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
